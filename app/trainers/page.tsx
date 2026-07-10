@@ -2,6 +2,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { IconUser } from "@/components/Icons";
 
 export const metadata = { title: "Antrenörlerimiz | Axis Training Studio" };
 
@@ -29,8 +30,8 @@ export default async function TrainersPage() {
                 style={{ background: "#111", border: "1px solid rgba(255,255,255,0.05)" }}>
                 <div className="relative overflow-hidden" style={{ aspectRatio: "3/4" }}>
                   <div className="w-full h-full flex items-end justify-center pb-10"
-                    style={{ background: "linear-gradient(to bottom, #1a1a1a, #0d0d0d)" }}>
-                    <span className="text-8xl opacity-15 group-hover:opacity-25 transition-opacity duration-500">👤</span>
+                    style={{ background: "linear-gradient(to bottom, #1a1a1a, #0d0d0d)", color: "#fff" }}>
+                    <span className="opacity-15 group-hover:opacity-25 transition-opacity duration-500"><IconUser size={80} /></span>
                   </div>
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center"
                     style={{ background: "rgba(60,200,200,0.06)" }}>

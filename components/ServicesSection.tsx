@@ -1,35 +1,36 @@
 "use client";
 
 import { useState } from "react";
+import { IconDumbbell, IconLotus, IconGlove, IconPulse, IconLeaf, IconTrophy } from "./Icons";
 
 const services = [
   {
-    num: "01", icon: "⚡", title: "Fitness & Fonksiyonel Antrenman",
+    num: "01", Icon: IconDumbbell, title: "Fitness & Fonksiyonel Antrenman",
     desc: "Günlük yaşam hareketlerini güçlendiren çok eklemli, bütünsel antrenmanlar.",
     tags: ["Fitness", "Functional Training"],
   },
   {
-    num: "02", icon: "🧘", title: "Pilates & Yoga",
+    num: "02", Icon: IconLotus, title: "Pilates & Yoga",
     desc: "Postür, esneklik ve zihin-beden dengesi için mat pilates ve yoga seansları.",
     tags: ["Pilates", "Yoga"],
   },
   {
-    num: "03", icon: "🥊", title: "Boks & Kickboks",
+    num: "03", Icon: IconGlove, title: "Boks & Kickboks",
     desc: "Kondisyon, refleks ve özgüven kazandıran yüksek tempolu ring antrenmanları.",
     tags: ["Boxing", "Kickboxing"],
   },
   {
-    num: "04", icon: "🩺", title: "Fizyoterapi & Recovery",
+    num: "04", Icon: IconPulse, title: "Fizyoterapi & Recovery",
     desc: "Yaralanma sonrası iyileşme ve toparlanma süreçlerinde uzman destek.",
     tags: ["Physiotherapy", "Recovery"],
   },
   {
-    num: "05", icon: "🥗", title: "Spor Beslenmesi",
+    num: "05", Icon: IconLeaf, title: "Spor Beslenmesi",
     desc: "Antrenmanını destekleyen, sürdürülebilir ve kişiye özel beslenme planlaması.",
     tags: ["Sports Nutrition"],
   },
   {
-    num: "06", icon: "🏆", title: "Kişisel Antrenman & Performans",
+    num: "06", Icon: IconTrophy, title: "Kişisel Antrenman & Performans",
     desc: "Bire bir koçluk ile hedefe özel program ve sürekli progres takibi.",
     tags: ["PT", "Athletic Performance"],
   },
@@ -59,6 +60,7 @@ export default function ServicesSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {services.map((s, i) => {
             const isHov = hovered === i;
+            const Icon = s.Icon;
             return (
               <div key={s.num}
                 className={`reveal delay-${Math.min(i * 100, 400)} relative p-8 cursor-default overflow-hidden rounded-xl`}
@@ -102,13 +104,16 @@ export default function ServicesSection() {
                 <div className="relative">
                   <div className="flex items-start justify-between mb-6">
                     {/* Icon with animated scale */}
-                    <span style={{
-                      fontSize: "2rem", display: "block",
-                      transform: isHov ? "scale(1.15) rotate(-3deg)" : "scale(1) rotate(0deg)",
-                      transition: "transform 0.4s cubic-bezier(0.16,1,0.3,1)",
-                    }}>
-                      {s.icon}
-                    </span>
+                    <div
+                      className="w-12 h-12 rounded-xl flex items-center justify-center"
+                      style={{
+                        background: isHov ? "rgba(60,200,200,0.15)" : "rgba(60,200,200,0.08)",
+                        color: "#3CC8C8",
+                        transform: isHov ? "scale(1.08) rotate(-3deg)" : "scale(1) rotate(0deg)",
+                        transition: "transform 0.4s cubic-bezier(0.16,1,0.3,1), background 0.3s ease",
+                      }}>
+                      <Icon size={22} />
+                    </div>
                     <span className="font-black text-xs tracking-widest"
                       style={{
                         color: isHov ? "rgba(60,200,200,0.5)" : "rgba(255,255,255,0.08)",

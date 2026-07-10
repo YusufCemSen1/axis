@@ -3,6 +3,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { IconUser } from "@/components/Icons";
 
 export async function generateStaticParams() {
   const posts = await prisma.blogPost.findMany({ select: { slug: true } });
@@ -60,7 +61,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <Link href={`/trainers/${trainer.slug}`}
               className="flex items-center gap-4 mb-10 p-4 rounded-xl group transition-all duration-300 hover:border-[rgba(60,200,200,0.2)]"
               style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}>
-              <div className="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style={{ background: "#1a1a1a" }}>👤</div>
+              <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ background: "#1a1a1a", color: "rgba(255,255,255,0.3)" }}><IconUser size={20} /></div>
               <div>
                 <p className="font-bold text-sm text-white group-hover:text-[#3CC8C8] transition-colors">{trainer.name}</p>
                 <p className="text-xs" style={{ color: "#3CC8C8", opacity: 0.7 }}>{trainer.title}</p>
@@ -69,7 +70,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </Link>
           ) : (
             <div className="flex items-center gap-4 mb-10">
-              <div className="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style={{ background: "#1a1a1a" }}>👤</div>
+              <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ background: "#1a1a1a", color: "rgba(255,255,255,0.3)" }}><IconUser size={20} /></div>
               <p className="font-bold text-sm text-white">{post.authorName}</p>
             </div>
           )}

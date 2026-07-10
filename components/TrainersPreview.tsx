@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { IconUser } from "./Icons";
 
 interface Trainer { id: string; slug: string; name: string; title: string; shortBio: string; experience: string; }
 
@@ -50,12 +51,12 @@ export default function TrainersPreview({ trainers }: { trainers: Trainer[] }) {
                       transition: "background 0.4s ease",
                     }}>
                     <span style={{
-                      fontSize: "5rem",
+                      color: "#fff",
                       opacity: isHov ? 0.3 : 0.15,
                       transition: "opacity 0.4s ease, transform 0.4s cubic-bezier(0.16,1,0.3,1)",
                       transform: isHov ? "scale(1.05) translateY(-8px)" : "scale(1) translateY(0)",
                       display: "block",
-                    }}>👤</span>
+                    }}><IconUser size={72} /></span>
                   </div>
 
                   {/* Hover overlay */}

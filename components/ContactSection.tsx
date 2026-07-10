@@ -1,11 +1,13 @@
+import { IconPin, IconPhone, IconMail, IconClock } from "./Icons";
+
 interface Props { settings: Record<string, string>; }
 
 export default function ContactSection({ settings }: Props) {
   const items = [
-    { icon: "📍", label: "Adres", value: settings.contact_address || "Acıbadem, Üsküdar / İstanbul", link: null },
-    { icon: "📞", label: "Telefon", value: settings.contact_phone, link: `tel:${settings.contact_phone}` },
-    { icon: "✉️", label: "E-posta", value: settings.contact_email, link: `mailto:${settings.contact_email}` },
-    { icon: "🕐", label: "Saatler", value: `${settings.contact_hours_weekday || "Pzt–Cmt: 07:00–21:00"}\n${settings.contact_hours_weekend || "Paz: 09:00–18:00"}`, link: null },
+    { Icon: IconPin, label: "Adres", value: settings.contact_address || "Acıbadem, Üsküdar / İstanbul", link: null },
+    { Icon: IconPhone, label: "Telefon", value: settings.contact_phone, link: `tel:${settings.contact_phone}` },
+    { Icon: IconMail, label: "E-posta", value: settings.contact_email, link: `mailto:${settings.contact_email}` },
+    { Icon: IconClock, label: "Saatler", value: `${settings.contact_hours_weekday || "Pzt–Cmt: 07:00–21:00"}\n${settings.contact_hours_weekend || "Paz: 09:00–18:00"}`, link: null },
   ].filter(i => i.value?.trim());
 
   return (
@@ -27,8 +29,8 @@ export default function ContactSection({ settings }: Props) {
               {items.map((item) => (
                 <div key={item.label} className="flex items-start gap-4 group">
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110"
-                    style={{ background: "rgba(60,200,200,0.1)", border: "1px solid rgba(60,200,200,0.2)" }}>
-                    <span>{item.icon}</span>
+                    style={{ background: "rgba(60,200,200,0.1)", border: "1px solid rgba(60,200,200,0.2)", color: "#3CC8C8" }}>
+                    <item.Icon size={18} />
                   </div>
                   <div>
                     <p className="text-[10px] font-bold tracking-widest uppercase mb-1" style={{ color: "rgba(255,255,255,0.5)" }}>{item.label}</p>

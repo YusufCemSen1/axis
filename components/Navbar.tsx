@@ -74,7 +74,7 @@ export default function Navbar() {
                   <Link href="/admin"
                     className="text-xs font-bold tracking-wider uppercase px-4 py-2 rounded-md transition-all duration-200"
                     style={{ background: "rgba(60,200,200,0.15)", color: "#3CC8C8", border: "1px solid rgba(60,200,200,0.3)" }}>
-                    Admin ⚙
+                    Admin
                   </Link>
                 )}
                 <Link href="/dashboard"

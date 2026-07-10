@@ -1,3 +1,5 @@
+import { IconCamera } from "./Icons";
+
 interface IgPost { id: string; url: string; caption?: string | null; imageUrl?: string | null; }
 
 export default function InstagramSection({ posts, handle }: { posts: IgPost[]; handle: string }) {
@@ -24,9 +26,9 @@ export default function InstagramSection({ posts, handle }: { posts: IgPost[]; h
                   <img src={p.imageUrl} alt={p.caption || ""}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 brightness-75 group-hover:brightness-100" />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-2xl transition-all duration-300 group-hover:scale-110"
-                    style={{ background: "#1c2235" }}>
-                    <span style={{ opacity: 0.3 }}>📷</span>
+                  <div className="w-full h-full flex items-center justify-center transition-all duration-300 group-hover:scale-110"
+                    style={{ background: "#1c2235", color: "rgba(255,255,255,0.25)" }}>
+                    <IconCamera size={28} />
                   </div>
                 )}
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"

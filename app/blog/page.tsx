@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { IconDocument } from "@/components/Icons";
 
 interface BlogPost { id: string; slug: string; title: string; excerpt: string; authorName: string; date: string; category: string; readTime: string; }
 
@@ -51,7 +52,7 @@ export default function BlogPage() {
                 onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.05)"; }}>
                 <div className="h-44 flex items-center justify-center relative overflow-hidden"
                   style={{ background: "linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%)" }}>
-                  <span className="text-6xl opacity-10">📝</span>
+                  <span style={{ color: "rgba(255,255,255,0.1)" }}><IconDocument size={56} /></span>
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                     style={{ background: "linear-gradient(135deg, rgba(60,200,200,0.05) 0%, transparent 100%)" }} />
                 </div>

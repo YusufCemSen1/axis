@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { IconDocument } from "./Icons";
 
 interface Post { id: string; slug: string; title: string; excerpt: string; authorName: string; date: string; category: string; readTime: string; }
 
@@ -31,8 +32,8 @@ export default function BlogPreview({ posts }: { posts: Post[] }) {
               style={{ background: "#131929", border: "1px solid rgba(255,255,255,0.05)" }}>
               <div className="relative overflow-hidden" style={{ aspectRatio: "16/9" }}>
                 <div className="w-full h-full flex items-center justify-center"
-                  style={{ background: "linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%)" }}>
-                  <span className="text-8xl opacity-10">📝</span>
+                  style={{ background: "linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%)", color: "rgba(255,255,255,0.1)" }}>
+                  <IconDocument size={72} />
                 </div>
                 <div className="absolute inset-0"
                   style={{ background: "linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%)" }} />
@@ -60,8 +61,8 @@ export default function BlogPreview({ posts }: { posts: Post[] }) {
                   style={{ background: "#131929", border: "1px solid rgba(255,255,255,0.05)" }}
                   onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(60,200,200,0.2)"; }}
                   onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.05)"; }}>
-                  <div className="w-20 h-20 rounded-lg flex items-center justify-center shrink-0 text-3xl"
-                    style={{ background: "#1c2235" }}>📝</div>
+                  <div className="w-20 h-20 rounded-lg flex items-center justify-center shrink-0"
+                    style={{ background: "#1c2235", color: "rgba(255,255,255,0.25)" }}><IconDocument size={26} /></div>
                   <div className="flex-1 min-w-0">
                     <span className="text-[10px] font-bold tracking-widest uppercase" style={{ color: "#3CC8C8" }}>{p.category}</span>
                     <h3 className="font-bold text-sm text-white mt-0.5 line-clamp-2 group-hover:text-[#3CC8C8] transition-colors">{p.title}</h3>

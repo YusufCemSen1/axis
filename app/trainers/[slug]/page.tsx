@@ -3,6 +3,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/db";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { IconUser } from "@/components/Icons";
 
 export async function generateStaticParams() {
   const trainers = await prisma.trainer.findMany({ select: { slug: true } });
@@ -66,8 +67,8 @@ export default async function TrainerPage({ params }: { params: Promise<{ slug: 
 
               {/* Avatar */}
               <div className="relative rounded-2xl overflow-hidden" style={{ aspectRatio: "3/4", maxWidth: "320px" }}>
-                <div className="w-full h-full flex items-center justify-center" style={{ background: "linear-gradient(135deg, #1a1a1a, #0d0d0d)" }}>
-                  <span className="text-9xl opacity-20">👤</span>
+                <div className="w-full h-full flex items-center justify-center" style={{ background: "linear-gradient(135deg, #1a1a1a, #0d0d0d)", color: "#fff" }}>
+                  <span className="opacity-20"><IconUser size={140} /></span>
                 </div>
                 <div className="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2" style={{ borderColor: "#3CC8C8" }} />
                 <div className="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2" style={{ borderColor: "#3CC8C8" }} />

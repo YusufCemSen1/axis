@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { IconNewspaper } from "./Icons";
 
 interface NewsItem {
   id: string;
@@ -62,8 +63,8 @@ export default function NewsSlider({ news }: { news: NewsItem[] }) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full flex items-center justify-center">
-                  <span className="text-7xl opacity-10">📰</span>
+                <div className="w-full h-full flex items-center justify-center" style={{ color: "rgba(255,255,255,0.1)" }}>
+                  <IconNewspaper size={72} />
                 </div>
               )}
             </div>
