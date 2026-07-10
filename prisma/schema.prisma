@@ -1,0 +1,128 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           String           @id @default(cuid())
+  name         String
+  email        String           @unique
+  password     String
+  role         String           @default("MEMBER")
+  phone        String?
+  createdAt    DateTime         @default(now())
+  memberships  UserMembership[]
+  blogPosts    BlogPost[]
+}
+
+model MembershipPlan {
+  id       String           @id @default(cuid())
+  name     String
+  price    Float
+  duration Int
+  features String
+  color    String           @default("#3CC8C8")
+  popular  Boolean          @default(false)
+  active   Boolean          @default(true)
+  order    Int              @default(0)
+  members  UserMembership[]
+}
+
+model UserMembership {
+  id        String         @id @default(cuid())
+  userId    String
+  planId    String
+  startDate DateTime       @default(now())
+  endDate   DateTime
+  active    Boolean        @default(true)
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan      MembershipPlan @relation(fields: [planId], references: [id])
+}
+
+model Trainer {
+  id             String  @id @default(cuid())
+  slug           String  @unique
+  name           String
+  title          String
+  photo          String?
+  shortBio       String
+  fullBio        String
+  specialties    String
+  certifications String
+  experience     String
+  instagram      String?
+  quote          String
+  order          Int     @default(0)
+  active         Boolean @default(true)
+}
+
+model BlogPost {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  title      String
+  excerpt    String
+  content    String
+  authorId   String?
+  author     User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  authorName String
+  date       String
+  category   String
+  readTime   String
+  tags       String
+  published  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+}
+
+model Vlog {
+  id          String  @id @default(cuid())
+  title       String
+  description String
+  youtubeId   String
+  date        String
+  duration    String
+  category    String
+  published   Boolean @default(true)
+  order       Int     @default(0)
+}
+
+model InstagramPost {
+  id       String  @id @default(cuid())
+  url      String
+  caption  String?
+  imageUrl String?
+  order    Int     @default(0)
+  active   Boolean @default(true)
+}
+
+model SiteSetting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+}
+
+model News {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  excerpt   String
+  content   String
+  image     String?
+  published Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String?
+  content   String
+  rating    Int      @default(5)
+  photo     String?
+  active    Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+}
